@@ -10,3 +10,7 @@
   --color-primary: #4fbf8b;
   --color-primary-dull: #c1dbc5;
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

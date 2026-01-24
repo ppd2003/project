@@ -5,17 +5,29 @@ import Home from './Pages/Home'
 import {Toaster} from "react-hot-toast"
 import Footer from './component/Footer'
 import Login from './component/Login'
-import { useAppContext } from './context/AppContext'
 import AllProducts from './Pages/AllProducts'
 import ProductsCategory from './Pages/ProductsCategory'
 import ProductDetails from './Pages/ProductDetails'
 import Cart from './Pages/Cart'
+import AddAddress from './Pages/AddAddress'
+import MyOrders from './Pages/MyOrders'
+import SellerLogin from './component/seller/SellerLogin'
+import SellerLayout from './Pages/seller/SellerLayout'
+import { AddProduct } from './Pages/seller/AddProduct'
+import ProductList from './Pages/seller/ProductList'
+import Orders from './Pages/seller/Orders'
+import { useAppContext } from './context/AppContext'
+import Loading from './component/Loading'
+
+
+
 
 const App=()=>{
   const isSellerPath=useLocation().pathname.includes("seller");
-  const {showUserLogin}=useAppContext();
+  const {showUserLogin, isSeller} = useAppContext();
+
   return(
-    <div>
+    <div className='text-default min-h-screen text-gray-700 bg-white flex flex-col justify-between'>
         {isSellerPath ? null :<Navbar/>}
         {showUserLogin ? <Login/> :null}
 
@@ -28,6 +40,17 @@ const App=()=>{
             <Route path='/products/:category' element={<ProductsCategory/>}/>
             <Route path='/products/:category/:id' element={<ProductDetails/>}/>
             <Route path='/cart' element={<Cart/>}/>
+            <Route path='/add-address' element={<AddAddress/>}/>
+            <Route path='/my-orders' element={<MyOrders/>}/>
+            <Route path='/loader' element={<Loading/>}/>
+
+            <Route path='/seller' element={isSeller ? <SellerLayout/> : <SellerLogin/>}>
+
+            <Route index element={isSeller ? <AddProduct/> : null}/>
+            <Route path='product-list' element={<ProductList/>}/>
+            <Route path='orders' element={<Orders/>}/>
+
+            </Route>
           </Routes>
 
         </div>
