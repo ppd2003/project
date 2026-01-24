@@ -35,18 +35,16 @@ Responsive UI with Tailwind
 
 Project Structure
 GreenCart/
-│
-├── client/        # React frontend
-│   └── src/
-│
-├── server/        # Express backend
-│   ├── models/
-│   ├── routes/
-│   ├── controllers/
-│   └── server.js
-│
-├── .gitignore
-└── README.md
+client/        # React frontend 
+    src/
+server/        # Express backend
+    models/
+    routes/
+    controllers/
+    server.js
+
+ gitignore
+ README.md
 
 Environment Variables
 
